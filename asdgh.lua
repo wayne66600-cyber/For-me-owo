@@ -61,7 +61,7 @@ local success, err = pcall(function()
     local function getPlayerList()
         local list = {}
         for _, player in pairs(Players:GetPlayers()) do
-            if player \~= LocalPlayer then
+            if player ~= LocalPlayer then
                 table.insert(list, player)
             end
         end
@@ -123,7 +123,7 @@ local success, err = pcall(function()
 
         local bestRoot, bestPlayer, bestScore = nil, nil, math.huge
         for _, player in pairs(Players:GetPlayers()) do
-            if player \~= LocalPlayer and player.Character then
+            if player ~= LocalPlayer and player.Character then
                 local eRoot = player.Character:FindFirstChild("HumanoidRootPart")
                 local eHum = player.Character:FindFirstChildOfClass("Humanoid")
                 if eRoot and eHum and eHum.Health > 0 then
@@ -244,7 +244,7 @@ local success, err = pcall(function()
         if state then
             connections.ESP = RunService.Heartbeat:Connect(function()
                 for _, player in pairs(Players:GetPlayers()) do
-                    if player \~= LocalPlayer and player.Character and not espObjects[player] then
+                    if player ~= LocalPlayer and player.Character and not espObjects[player] then
                         local hl = Instance.new("Highlight")
                         hl.FillColor = Color3.fromRGB(0, 200, 255)
                         hl.OutlineColor = Color3.fromRGB(255, 255, 255)
