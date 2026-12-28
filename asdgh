@@ -9,7 +9,6 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local LocalPlayer = Players.LocalPlayer
 local Camera = workspace.CurrentCamera
-local Mouse = LocalPlayer:GetMouse()
 
 -- ====================== 設定 ======================
 local Settings = {
@@ -267,7 +266,6 @@ local function toggleFly(state)
                 bv.Parent = root
             end
             bg.CFrame = Camera.CFrame
-            -- 移動端飛行：簡單根據鏡頭方向前進（可再優化）
             local moveDir = hum.MoveDirection
             if moveDir.Magnitude > 0 then
                 bv.Velocity = (Camera.CFrame.LookVector * moveDir.Magnitude + Vector3.new(0, moveDir.Y, 0)) * Settings.FlySpeed
@@ -310,22 +308,20 @@ ScreenGui.ResetOnSpawn = false
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
 
--- 主框架
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "Main"
-MainFrame.Size = UDim2.new(0, 280, 0, 420)
-MainFrame.Position = UDim2.new(0, 20, 0.5, -210)
+MainFrame.Size = UDim2.new(0, 280, 0, 460)
+MainFrame.Position = UDim2.new(0, 20, 0.5, -230)
 MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
 MainFrame.BorderSizePixel = 0
 MainFrame.Active = true
-MainFrame.Draggable = true          -- 可拖動
+MainFrame.Draggable = true
 MainFrame.Parent = ScreenGui
 
 local UICorner = Instance.new("UICorner")
 UICorner.CornerRadius = UDim.new(0, 12)
 UICorner.Parent = MainFrame
 
--- 標題
 local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, 0, 0, 40)
 Title.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
@@ -339,7 +335,6 @@ local TitleCorner = Instance.new("UICorner")
 TitleCorner.CornerRadius = UDim.new(0, 12)
 TitleCorner.Parent = Title
 
--- 目標顯示
 local TargetLabel = Instance.new("TextLabel")
 TargetLabel.Name = "TargetLabel"
 TargetLabel.Size = UDim2.new(1, -20, 0, 28)
@@ -351,13 +346,12 @@ TargetLabel.TextSize = 14
 TargetLabel.Font = Enum.Font.Gotham
 TargetLabel.Parent = MainFrame
 
-local function updateTargetLabel()
+function updateTargetLabel()
     if TargetLabel then
         TargetLabel.Text = "目標：" .. (CurrentTarget and CurrentTarget.Name or "無（自動）")
     end
 end
 
--- 按鈕產生器
 local function createButton(text, posY, callback)
     local btn = Instance.new("TextButton")
     btn.Size = UDim2.new(1, -20, 0, 36)
@@ -377,7 +371,6 @@ local function createButton(text, posY, callback)
     return btn
 end
 
--- 按鈕狀態更新
 local buttons = {}
 
 function updateButtonStates()
@@ -395,7 +388,6 @@ function updateButtonStates()
     setColor(buttons.Fly, Settings.Fly)
 end
 
--- 建立按鈕
 buttons.GodMode = createButton("無敵 (不掉血+抗Stun)", 85, function()
     toggleGodMode(not Settings.GodMode)
 end)
@@ -428,16 +420,11 @@ buttons.ESP = createButton("ESP 透視", 365, function()
     toggleESP(not Settings.ESP)
 end)
 
--- 第二排較小功能（可再擴充）
--- 這裡先放關閉全部
 local CloseBtn = createButton("關閉全部功能", 405, function()
     disableAll()
     updateButtonStates()
 end)
 CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
-
--- 縮小主框架高度（因為按鈕較多，可自行調整）
-MainFrame.Size = UDim2.new(0, 280, 0, 460)
 
 -- ====================== 角色重生處理 ======================
 LocalPlayer.CharacterAdded:Connect(function()
